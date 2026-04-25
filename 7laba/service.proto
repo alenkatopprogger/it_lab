@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package items.v1;
+
+service ItemsService {
+    rpc GetItem(GetItemRequest) returns (Item);
+    
+    rpc CreateItem(CreateItemRequest) returns (Item);
+}
+]
+message GetItemRequest {
+    int32 id = 1;  
+}
+
+message CreateItemRequest {
+    string name = 1;
+    string sku = 2;  
+}
+
+message Item {
+    int32 id = 1;
+    string name = 2;
+    string sku = 3; 
+}

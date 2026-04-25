@@ -1,0 +1,15 @@
+type Like {
+  id: ID!
+  user_id: String!
+  target: String!
+  created_at: String!
+}
+
+type Query {
+  likes: [Like!]!
+  like(id: ID!): Like
+}
+
+type Mutation {
+  createLike(user_id: String!, target: String!): Like!
+}
